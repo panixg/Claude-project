@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import io
 from datetime import datetime
 from pathlib import Path
@@ -10,7 +11,6 @@ import pandas as pd
 import streamlit as st
 
 from cedear_screener import charts
-from cedear_screener.branding import pixel_png, pixel_svg
 from cedear_screener.data import cache_timestamp, get_data, load_universe, read_cache
 from cedear_screener.export import results_view, to_excel
 from cedear_screener.local_market import build_local_table, build_universe, local_cache_timestamp, save_universe
@@ -19,18 +19,20 @@ from cedear_screener.screener import MODES, build_table, dump_config, evaluate, 
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_DIR = ROOT / "configs"
+ASSETS = ROOT / "assets"
 MODE_BY_LABEL = {v: k for k, v in MODES.items()}
 
-st.set_page_config(page_title="Warrencito · Screener de CEDEARs", page_icon=io.BytesIO(pixel_png(2)),
+st.set_page_config(page_title="Warrencito · Screener de CEDEARs", page_icon=str(ASSETS / "favicon.png"),
                    layout="wide")
+HEADER_IMG = base64.b64encode((ASSETS / "warrencito.webp").read_bytes()).decode()
 
 HEADER_CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 .wz-header { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin: 0.5rem 0 1.25rem; }
-.wz-art { background: #efe6cf; border-radius: 14px; padding: 6px; line-height: 0;
-          box-shadow: inset 0 0 0 3px #d8c9a3; }
-.wz-art svg { width: 112px; height: 112px; image-rendering: pixelated; }
+.wz-art { width: 168px; height: 168px; border-radius: 16px; overflow: hidden; flex-shrink: 0;
+          box-shadow: 0 0 0 3px #4c8a2b, 0 6px 18px rgba(0, 0, 0, 0.18); }
+.wz-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .wz-title { font-family: 'Press Start 2P', monospace; font-size: clamp(1.6rem, 4vw, 2.6rem);
             line-height: 1.2; margin: 0; padding: 0; letter-spacing: 0.02em; }
 .wz-sub { margin: 0.6rem 0 0; font-size: 1.05rem; opacity: 0.7; }
@@ -98,7 +100,8 @@ with st.sidebar.expander("Opciones generales", expanded=False):
     settings["include_etfs"] = st.checkbox("Incluir ETFs", value=bool(settings["include_etfs"]))
 
 st.markdown(
-    f'''<div class="wz-header"><div class="wz-art">{pixel_svg()}</div>
+    f'''<div class="wz-header"><div class="wz-art"><img src="data:image/webp;base64,{HEADER_IMG}"
+    alt="Warrencito: Warren Buffett en pixel art tomando mate"></div>
     <div><div class="wz-title" role="heading" aria-level="1">Warrencito</div><p class="wz-sub">Screener fundamental de CEDEARs</p></div></div>''',
     unsafe_allow_html=True,
 )
