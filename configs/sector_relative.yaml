@@ -1,0 +1,50 @@
+# Variante que compara cada empresa contra su sector en lugar de usar valores fijos.
+# Evita que sectores con márgenes naturalmente bajos (supermercados, industria) queden
+# siempre afuera, y premia a las empresas que son mejores que sus competidoras.
+# Ver configs/default.yaml para la explicación de cada campo.
+
+settings:
+  sector_benchmark: median
+  min_companies_per_sector: 5
+  missing_data: fail
+  include_etfs: false
+  excluded_sectors: []
+  excluded_countries: []
+  min_market_cap_musd: 2000
+  min_volume_ars_mm: 0            # monto operado mínimo en BYMA (millones de pesos, última rueda)
+  cache_hours: 24
+  sector_exemptions:
+    Financial Services: [current_ratio, gross_margin, operating_margin, ebitda, lt_debt_equity,
+                         ev_ebitda, net_debt_ebitda, interest_coverage, altman_z, roic]
+    Real Estate: [current_ratio]
+
+filters:
+  # P/E por debajo de la mediana del sector
+  pe:               {enabled: true,  mode: sector_relative,   operator: "<", value: 25,  sector_factor: 1.0, percentile: 50, weight: 1.5}
+  eps_growth_5y:    {enabled: true,  mode: absolute,          operator: ">", value: 0,   sector_factor: 1.0, percentile: 50, weight: 1}
+  # Ventas creciendo más que la mediana del sector
+  sales_growth_5y:  {enabled: true,  mode: sector_relative,   operator: ">", value: 5,   sector_factor: 1.0, percentile: 50, weight: 1}
+  current_ratio:    {enabled: true,  mode: absolute,          operator: ">", value: 1,   sector_factor: 1.0, percentile: 50, weight: 0.5}
+  # Márgenes al menos 10% mejores que la mediana del sector
+  operating_margin: {enabled: true,  mode: sector_relative,   operator: ">", value: 0,   sector_factor: 1.1, percentile: 50, weight: 1}
+  net_margin:       {enabled: true,  mode: sector_relative,   operator: ">", value: 20,  sector_factor: 1.1, percentile: 50, weight: 1}
+  gross_margin:     {enabled: true,  mode: sector_relative,   operator: ">", value: 35,  sector_factor: 1.0, percentile: 50, weight: 1}
+  ebitda:           {enabled: true,  mode: absolute,          operator: ">", value: 0,   sector_factor: 1.0, percentile: 50, weight: 0.5}
+  # Menos deuda que la mediana del sector
+  lt_debt_equity:   {enabled: true,  mode: sector_relative,   operator: "<", value: 0.5, sector_factor: 1.0, percentile: 50, weight: 1}
+  # ROIC dentro del 40% mejor del sector
+  roic:             {enabled: true,  mode: sector_percentile, operator: ">", value: 5,   sector_factor: 1.0, percentile: 40, weight: 2}
+  roe:                {enabled: false, mode: sector_percentile, operator: ">",  value: 15,  sector_factor: 1.0, percentile: 40, weight: 1}
+  peg:                {enabled: false, mode: absolute,          operator: "<",  value: 1.5, sector_factor: 1.0, percentile: 50, weight: 1}
+  ev_ebitda:          {enabled: true,  mode: sector_relative,   operator: "<",  value: 15,  sector_factor: 1.0, percentile: 50, weight: 1}
+  fcf_yield:          {enabled: false, mode: sector_relative,   operator: ">",  value: 4,   sector_factor: 1.0, percentile: 50, weight: 1}
+  interest_coverage:  {enabled: false, mode: absolute,          operator: ">",  value: 5,   sector_factor: 1.0, percentile: 50, weight: 1}
+  net_debt_ebitda:    {enabled: true,  mode: absolute,          operator: "<",  value: 2,   sector_factor: 1.0, percentile: 50, weight: 1}
+  piotroski:          {enabled: true,  mode: absolute,          operator: ">=", value: 6,   sector_factor: 1.0, percentile: 50, weight: 1}
+  altman_z:           {enabled: false, mode: absolute,          operator: ">",  value: 3,   sector_factor: 1.0, percentile: 50, weight: 1}
+  share_dilution:     {enabled: false, mode: absolute,          operator: "<",  value: 2,   sector_factor: 1.0, percentile: 50, weight: 1}
+  eps_positive_years: {enabled: false, mode: absolute,          operator: ">=", value: 4,   sector_factor: 1.0, percentile: 50, weight: 1}
+  price_vs_sma200:    {enabled: false, mode: absolute,          operator: ">",  value: 0,   sector_factor: 1.0, percentile: 50, weight: 1}
+  # --- Mercado argentino (data912) ---
+  volumen_ars_mm:     {enabled: false, mode: absolute, operator: ">",  value: 50,  sector_factor: 1.0, percentile: 50, weight: 1}
+  premio_ccl:         {enabled: false, mode: absolute, operator: "<",  value: 3,   sector_factor: 1.0, percentile: 50, weight: 1}
