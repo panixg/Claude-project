@@ -1,0 +1,10 @@
+# Verde yerba para botones, barras de puntaje y elementos seleccionados.
+# Se define por modo para conservar el tema claro/oscuro automático.
+[theme.light]
+primaryColor = "#4c8a2b"
+
+[theme.dark]
+primaryColor = "#6fae45"
+
+[client]
+toolbarMode = "minimal"

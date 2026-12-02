@@ -1,4 +1,6 @@
-# Screener de CEDEARs
+# Warrencito
+
+**Screener fundamental de CEDEARs.**
 
 Filtra y ordena las empresas que tienen CEDEARs en Argentina según indicadores de análisis
 fundamental. Los filtros se pueden configurar con valores fijos o **comparando cada empresa

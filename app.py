@@ -10,6 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from cedear_screener import charts
+from cedear_screener.branding import pixel_png, pixel_svg
 from cedear_screener.data import cache_timestamp, get_data, load_universe, read_cache
 from cedear_screener.export import results_view, to_excel
 from cedear_screener.local_market import build_local_table, build_universe, local_cache_timestamp, save_universe
@@ -20,7 +21,23 @@ ROOT = Path(__file__).resolve().parent
 CONFIG_DIR = ROOT / "configs"
 MODE_BY_LABEL = {v: k for k, v in MODES.items()}
 
-st.set_page_config(page_title="Screener de CEDEARs", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Warrencito · Screener de CEDEARs", page_icon=io.BytesIO(pixel_png(2)),
+                   layout="wide")
+
+HEADER_CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+.wz-header { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin: 0.5rem 0 1.25rem; }
+.wz-art { background: #efe6cf; border-radius: 14px; padding: 6px; line-height: 0;
+          box-shadow: inset 0 0 0 3px #d8c9a3; }
+.wz-art svg { width: 112px; height: 112px; image-rendering: pixelated; }
+.wz-title { font-family: 'Press Start 2P', monospace; font-size: clamp(1.6rem, 4vw, 2.6rem);
+            line-height: 1.2; margin: 0; padding: 0; letter-spacing: 0.02em; }
+.wz-sub { margin: 0.6rem 0 0; font-size: 1.05rem; opacity: 0.7; }
+.wz-side { font-family: 'Press Start 2P', monospace; font-size: 1rem; margin: 0.5rem 0 1rem; }
+</style>
+"""
+st.markdown(HEADER_CSS, unsafe_allow_html=True)
 
 
 # ----------------------------------------------------------------------------- datos
@@ -45,7 +62,7 @@ def load_local(universe: pd.DataFrame, usd_prices: pd.Series, refresh_token: int
 
 # ----------------------------------------------------------------------- configuración
 
-st.sidebar.title("📈 Screener de CEDEARs")
+st.sidebar.markdown('<p class="wz-side">🧉 Warrencito</p>', unsafe_allow_html=True)
 presets = sorted(p.name for p in CONFIG_DIR.glob("*.yaml"))
 preset = st.sidebar.selectbox("Configuración base", presets,
                               index=presets.index("default.yaml") if "default.yaml" in presets else 0)
@@ -80,7 +97,11 @@ with st.sidebar.expander("Opciones generales", expanded=False):
         help="Monto operado en la última rueda. Sirve para descartar CEDEARs que casi no se operan.")
     settings["include_etfs"] = st.checkbox("Incluir ETFs", value=bool(settings["include_etfs"]))
 
-st.title("Screener fundamental de CEDEARs")
+st.markdown(
+    f'''<div class="wz-header"><div class="wz-art">{pixel_svg()}</div>
+    <div><div class="wz-title" role="heading" aria-level="1">Warrencito</div><p class="wz-sub">Screener fundamental de CEDEARs</p></div></div>''',
+    unsafe_allow_html=True,
+)
 filters_box = st.expander("⚙️ Filtros: editá la tabla directamente", expanded=True)
 filter_rows = pd.DataFrame([
     {"clave": k, "Indicador": METRICS[k]["label"], "Activo": f["enabled"], "Modo": MODES[f["mode"]],
