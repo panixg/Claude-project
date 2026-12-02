@@ -1,0 +1,188 @@
+# Lista de activos subyacentes con CEDEAR en BYMA.
+# ticker = símbolo en Yahoo Finance / mercado de origen (puede diferir del símbolo del CEDEAR en BYMA,
+#          ej. Berkshire es BRK-B en Yahoo).
+# Lista armada a mano: verificala y completala contra la lista oficial de BYMA / Comafi / CNV.
+ticker,nombre,tipo
+AAPL,Apple,accion
+MSFT,Microsoft,accion
+GOOGL,Alphabet,accion
+AMZN,Amazon,accion
+META,Meta Platforms,accion
+NVDA,NVIDIA,accion
+TSLA,Tesla,accion
+NFLX,Netflix,accion
+AMD,Advanced Micro Devices,accion
+INTC,Intel,accion
+IBM,IBM,accion
+ORCL,Oracle,accion
+CSCO,Cisco,accion
+QCOM,Qualcomm,accion
+TXN,Texas Instruments,accion
+AVGO,Broadcom,accion
+ADBE,Adobe,accion
+CRM,Salesforce,accion
+NOW,ServiceNow,accion
+INTU,Intuit,accion
+MU,Micron,accion
+AMAT,Applied Materials,accion
+LRCX,Lam Research,accion
+ADI,Analog Devices,accion
+ASML,ASML,accion
+TSM,Taiwan Semiconductor,accion
+ARM,Arm Holdings,accion
+PLTR,Palantir,accion
+SNOW,Snowflake,accion
+CRWD,CrowdStrike,accion
+PANW,Palo Alto Networks,accion
+NET,Cloudflare,accion
+DOCU,DocuSign,accion
+ZM,Zoom,accion
+SHOP,Shopify,accion
+SPOT,Spotify,accion
+UBER,Uber,accion
+ABNB,Airbnb,accion
+SNAP,Snap,accion
+PINS,Pinterest,accion
+TWLO,Twilio,accion
+ROKU,Roku,accion
+RBLX,Roblox,accion
+U,Unity Software,accion
+COIN,Coinbase,accion
+MSTR,Strategy (MicroStrategy),accion
+HOOD,Robinhood,accion
+PYPL,PayPal,accion
+XYZ,Block,accion
+EBAY,eBay,accion
+ETSY,Etsy,accion
+MELI,MercadoLibre,accion
+GLOB,Globant,accion
+SE,Sea Limited,accion
+ACN,Accenture,accion
+INFY,Infosys,accion
+HPQ,HP Inc,accion
+DELL,Dell Technologies,accion
+EA,Electronic Arts,accion
+BABA,Alibaba,accion
+JD,JD.com,accion
+BIDU,Baidu,accion
+PDD,PDD Holdings,accion
+NIO,NIO,accion
+SONY,Sony,accion
+TM,Toyota,accion
+HMC,Honda,accion
+SAP,SAP,accion
+NVS,Novartis,accion
+AZN,AstraZeneca,accion
+GSK,GSK,accion
+UL,Unilever,accion
+BP,BP,accion
+SHEL,Shell,accion
+TTE,TotalEnergies,accion
+RIO,Rio Tinto,accion
+BHP,BHP,accion
+VALE,Vale,accion
+PBR,Petrobras,accion
+ITUB,Itaú Unibanco,accion
+BBD,Banco Bradesco,accion
+ABEV,Ambev,accion
+ERJ,Embraer,accion
+GGB,Gerdau,accion
+SID,CSN,accion
+NU,Nu Holdings,accion
+XP,XP Inc,accion
+STNE,StoneCo,accion
+PAGS,PagSeguro,accion
+CX,Cemex,accion
+AMX,America Movil,accion
+HSBC,HSBC,accion
+SAN,Banco Santander,accion
+BBVA,BBVA,accion
+JPM,JPMorgan Chase,accion
+BAC,Bank of America,accion
+C,Citigroup,accion
+WFC,Wells Fargo,accion
+GS,Goldman Sachs,accion
+MS,Morgan Stanley,accion
+AXP,American Express,accion
+V,Visa,accion
+MA,Mastercard,accion
+BRK-B,Berkshire Hathaway,accion
+BLK,BlackRock,accion
+SCHW,Charles Schwab,accion
+USB,U.S. Bancorp,accion
+KO,Coca-Cola,accion
+PEP,PepsiCo,accion
+MCD,McDonald's,accion
+SBUX,Starbucks,accion
+YUM,Yum! Brands,accion
+WMT,Walmart,accion
+COST,Costco,accion
+TGT,Target,accion
+HD,Home Depot,accion
+LOW,Lowe's,accion
+NKE,Nike,accion
+DIS,Walt Disney,accion
+T,AT&T,accion
+VZ,Verizon,accion
+TMUS,T-Mobile US,accion
+PG,Procter & Gamble,accion
+CL,Colgate-Palmolive,accion
+KMB,Kimberly-Clark,accion
+MO,Altria,accion
+PM,Philip Morris,accion
+DEO,Diageo,accion
+BUD,AB InBev,accion
+MDLZ,Mondelez,accion
+KHC,Kraft Heinz,accion
+GIS,General Mills,accion
+JNJ,Johnson & Johnson,accion
+PFE,Pfizer,accion
+MRK,Merck,accion
+ABBV,AbbVie,accion
+LLY,Eli Lilly,accion
+BMY,Bristol-Myers Squibb,accion
+AMGN,Amgen,accion
+GILD,Gilead,accion
+MRNA,Moderna,accion
+BIIB,Biogen,accion
+ABT,Abbott,accion
+MDT,Medtronic,accion
+TMO,Thermo Fisher,accion
+DHR,Danaher,accion
+UNH,UnitedHealth,accion
+CVS,CVS Health,accion
+XOM,Exxon Mobil,accion
+CVX,Chevron,accion
+COP,ConocoPhillips,accion
+OXY,Occidental,accion
+SLB,SLB (Schlumberger),accion
+HAL,Halliburton,accion
+VIST,Vista Energy,accion
+GE,GE Aerospace,accion
+BA,Boeing,accion
+CAT,Caterpillar,accion
+DE,Deere,accion
+MMM,3M,accion
+HON,Honeywell,accion
+LMT,Lockheed Martin,accion
+RTX,RTX,accion
+UPS,UPS,accion
+FDX,FedEx,accion
+F,Ford,accion
+GM,General Motors,accion
+RACE,Ferrari,accion
+DAL,Delta Air Lines,accion
+NEM,Newmont,accion
+B,Barrick Mining,accion
+FCX,Freeport-McMoRan,accion
+BKNG,Booking Holdings,accion
+SPY,SPDR S&P 500 ETF,etf
+QQQ,Invesco QQQ,etf
+DIA,SPDR Dow Jones ETF,etf
+IWM,iShares Russell 2000,etf
+EEM,iShares MSCI Emerging Markets,etf
+EWZ,iShares MSCI Brazil,etf
+XLE,Energy Select Sector SPDR,etf
+XLF,Financial Select Sector SPDR,etf
+GLD,SPDR Gold Shares,etf
+ARKK,ARK Innovation ETF,etf
