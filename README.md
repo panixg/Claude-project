@@ -30,6 +30,15 @@ pip install -r requirements.txt
 
 ## Uso
 
+### En Windows: con doble clic
+
+Hacé doble clic en **`iniciar.bat`**. La primera vez crea el entorno e instala las
+dependencias (tarda unos minutos); las siguientes abre la app directamente y solo reinstala
+dependencias si cambiaron. Para cerrar la app, cerrá la ventana negra.
+
+Para tenerlo en el escritorio: clic derecho sobre `iniciar.bat` → **Mostrar más opciones** →
+**Enviar a** → **Escritorio (crear acceso directo)**.
+
 ### Aplicación web (recomendado)
 
 ```bash
