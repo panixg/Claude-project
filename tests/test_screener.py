@@ -150,7 +150,7 @@ def test_invalid_config_is_rejected():
 def test_both_presets_load():
     for name in ("default.yaml", "sector_relative.yaml"):
         cfg = load_config(ROOT / "configs" / name)
-        assert len(cfg["filters"]) == 21
+        assert len(cfg["filters"]) == 23
 
 
 def test_etfs_and_errors_are_excluded(default_cfg):

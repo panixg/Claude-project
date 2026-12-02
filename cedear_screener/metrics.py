@@ -66,7 +66,16 @@ METRICS: dict[str, dict[str, Any]] = {
                            "desc": "Cantidad de años con EPS positivo en el historial anual disponible."},
     "price_vs_sma200": {"label": "Precio vs media 200d", "unit": "%", "higher_is_better": True,
                         "desc": "Distancia del precio a su media móvil de 200 días (indicador técnico)."},
+    # --- Mercado argentino (data912 / Comafi) ---
+    "volumen_ars_mm": {"label": "Volumen BYMA (M$)", "unit": "M ARS", "higher_is_better": True, "local": True,
+                       "desc": "Monto operado del CEDEAR en BYMA en la última rueda, en millones de pesos."},
+    "premio_ccl": {"label": "Premio vs CCL", "unit": "%", "higher_is_better": False, "local": True,
+                   "desc": "CCL implícito del CEDEAR contra el CCL de referencia. Positivo = el CEDEAR está "
+                           "caro respecto de la acción en EE.UU.; negativo = barato."},
 }
+
+# Indicadores que vienen del mercado local y no de los balances
+LOCAL_METRICS = [k for k, v in METRICS.items() if v.get("local")]
 
 CORE_METRICS = [
     "pe", "eps_growth_5y", "sales_growth_5y", "current_ratio", "operating_margin",
@@ -342,3 +351,29 @@ def compute_metrics(raw: dict[str, Any]) -> dict[str, Any]:
         "eps_positive_years": eps_positive_years,
         "price_vs_sma200": price_vs_sma200,
     }
+
+
+def annual_history(raw: dict[str, Any]) -> pd.DataFrame:
+    """Serie anual (de la más vieja a la más nueva) para los gráficos de evolución.
+
+    Columnas: ventas y ganancia neta en millones de USD, EPS y márgenes en %.
+    """
+    inc, cf = raw.get("income"), raw.get("cashflow")
+    data = {
+        "ventas": _series(inc, "Total Revenue", "Operating Revenue") / 1e6,
+        "ganancia_neta": _series(inc, "Net Income", "Net Income Common Stockholders") / 1e6,
+        "flujo_libre": _series(cf, "Free Cash Flow") / 1e6,
+        "eps": _series(inc, "Diluted EPS", "Basic EPS"),
+        "_bruta": _series(inc, "Gross Profit") / 1e6,
+        "_operativa": _series(inc, "Operating Income", "EBIT") / 1e6,
+    }
+    df = pd.DataFrame(data)
+    if df.empty:
+        return df
+    df["margen_bruto"] = df["_bruta"] / df["ventas"] * 100
+    df["margen_operativo"] = df["_operativa"] / df["ventas"] * 100
+    df["margen_neto"] = df["ganancia_neta"] / df["ventas"] * 100
+    df = df.drop(columns=["_bruta", "_operativa"]).dropna(how="all")
+    df.index = [d.year if hasattr(d, "year") else d for d in df.index]
+    df.index.name = "anio"
+    return df

@@ -2,7 +2,17 @@
 
 Filtra y ordena las empresas que tienen CEDEARs en Argentina según indicadores de análisis
 fundamental. Los filtros se pueden configurar con valores fijos o **comparando cada empresa
-contra su sector**. Los datos se descargan de Yahoo Finance (gratis, sin registrarse).
+contra su sector**. Además muestra los datos del CEDEAR en BYMA: precio en pesos, ratio,
+volumen operado y si está caro o barato contra el dólar CCL.
+
+Fuentes (todas gratuitas, sin registrarse):
+
+| Dato | Fuente |
+|---|---|
+| Balances, precios en EE.UU. y sector | Yahoo Finance (vía `yfinance`) |
+| Precios y volumen de los CEDEARs en BYMA, CCL implícito | [data912.com](https://data912.com) (API gratuita mantenida por un particular) |
+| Lista oficial de CEDEARs y ratios de conversión | Banco Comafi |
+| Dólar CCL de referencia (alternativo) | dolarapi.com |
 
 > Herramienta de análisis. No constituye una recomendación de inversión.
 
@@ -25,15 +35,22 @@ streamlit run app.py
 ```
 
 Se abre en el navegador. La primera vez tarda unos minutos en descargar los datos de las ~170
-empresas. Después queda guardado en la carpeta `cache/` por 24 horas.
+empresas. Después queda guardado en la carpeta `cache/` por 24 horas (los precios de BYMA,
+15 minutos).
 
 - **Filtros:** editá la tabla directamente (activar, modo, operador, valor, factor, percentil, peso).
 - **Configuración base:** elegí `default.yaml` (tus filtros originales) o `sector_relative.yaml`
   (comparación contra el sector). Con *Guardar configuración* descargás tus cambios en YAML y
   después los podés volver a cargar.
-- **Ranking:** puntaje de 0 a 100, filtros que no cumple cada empresa y descarga a Excel.
-- **Detalle por empresa:** cada indicador contra la mediana de su sector y el umbral aplicado.
+- **Ranking:** puntaje de 0 a 100, filtros que no cumple cada empresa, precio del CEDEAR en pesos,
+  volumen en BYMA, premio contra el CCL y descarga a Excel.
+- **Detalle por empresa:** datos del CEDEAR (precio, ratio, CCL implícito, premio), gráficos de
+  ventas, ganancia, márgenes y EPS de los últimos años, posición de la empresa dentro de su sector
+  y cada indicador contra la mediana del sector.
+- **Mapa:** gráfico de dispersión de todo el universo con dos indicadores a elección
+  (por ejemplo P/E contra ROIC) para ver de un vistazo las empresas baratas y rentables.
 - **Sectores:** valores de referencia de cada sector.
+- **Actualizar lista de CEDEARs:** regenera `data/cedears.csv` con la lista oficial.
 
 ### Línea de comandos
 
@@ -47,6 +64,10 @@ python cli.py --config configs/sector_relative.yaml --top 30 --solo-cumplen
 
 ```bash
 python cli.py --tickers AAPL MSFT KO MELI --refresh
+```
+
+```bash
+python cli.py --actualizar-lista
 ```
 
 Genera `resultados.xlsx` con las hojas Ranking, Todos los indicadores, Detalle filtros,
@@ -79,6 +100,26 @@ ejemplo, a los bancos no se les exige margen bruto ni current ratio).
 Cada filtro cumplido suma su peso. El puntaje es el porcentaje del peso total aplicable a esa
 empresa. Así se ven también las empresas que fallan uno o dos filtros, no solo las que cumplen todo.
 
+## Datos del mercado argentino
+
+- **Ratio:** cantidad de CEDEARs equivalentes a una acción (20:1 = 20 CEDEARs por acción).
+- **CCL implícito:** precio del CEDEAR en pesos × ratio ÷ precio de la acción en dólares.
+- **CCL de referencia:** mediana del CCL implícito de los 30 CEDEARs más operados.
+- **Premio vs CCL:** cuánto se aleja el CCL implícito del CEDEAR del de referencia. +2% significa
+  que el CEDEAR está 2% más caro que comprar la acción en EE.UU. al dólar CCL; −2%, más barato.
+- **Volumen BYMA:** monto operado en pesos en la última rueda.
+
+Ambos se pueden usar como filtros (`volumen_ars_mm` y `premio_ccl`, desactivados por defecto) y
+`settings.min_volume_ars_mm` excluye directamente los CEDEARs con poco volumen.
+
+### Lista de CEDEARs
+
+`data/cedears.csv` se arma combinando la lista oficial de Comafi (ratio oficial) con los CEDEARs
+que publica data912 (incluye otros emisores). La columna `fuente` indica de dónde viene cada ratio:
+`comafi`, `data912`, `estimado` (deducido con el CCL de referencia: verificalo; a estos no se les
+calcula el premio) o `manual`. Para agregar un CEDEAR a mano, agregá una fila con `fuente`
+igual a `manual`: se conserva al actualizar la lista.
+
 ## Indicadores
 
 **Filtros originales:** P/E < 25 · Crecimiento EPS 5a > 0% · Crecimiento ventas 5a > 5% ·
@@ -100,10 +141,10 @@ La pestaña *Indicadores* de la app describe cada uno.
   queda sin dato.
 - **Referencia del sector:** el promedio del sector se calcula sobre las empresas con CEDEAR, no
   sobre todo el mercado de EE.UU. Los sectores con pocas empresas se comparan contra todo el universo.
-- **Lista de CEDEARs:** `data/cedears.csv` está armada a mano con los símbolos de Yahoo. Verificala
-  contra la lista oficial de BYMA y agregá o quitá tickers según haga falta.
-- **Datos locales:** no se incluyen todavía la liquidez en BYMA, el precio en pesos ni el premio
-  contra el CCL.
+- **data912 es un servicio gratuito de un particular:** puede dejar de funcionar. Si no responde,
+  la app sigue funcionando solo con los datos fundamentales y lo avisa.
+- **Volumen de un solo día:** la liquidez es la de la última rueda, no un promedio.
+- **CEDEARs de bolsas no estadounidenses** (Alemania, Londres) quedan fuera de la lista automática.
 
 ## Tests
 
@@ -119,6 +160,8 @@ cli.py                       línea de comandos
 cedear_screener/metrics.py   cálculo de indicadores
 cedear_screener/screener.py  filtros, comparación con el sector y puntaje
 cedear_screener/data.py      descarga de Yahoo Finance y caché
+cedear_screener/local_market.py  precios de BYMA, ratios, CCL y lista de CEDEARs
+cedear_screener/charts.py    gráficos
 cedear_screener/export.py    exportación a Excel
 configs/                     configuraciones de filtros
 data/cedears.csv             universo de CEDEARs

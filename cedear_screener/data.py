@@ -16,11 +16,19 @@ CACHE_DIR = Path(os.environ.get("CEDEAR_CACHE_DIR", ROOT / "cache"))
 UNIVERSE_FILE = ROOT / "data" / "cedears.csv"
 
 
+UNIVERSE_COLUMNS = ["ticker", "simbolo_byma", "nombre", "tipo", "ratio", "fuente"]
+
+
 def load_universe(path: Path | str = UNIVERSE_FILE) -> pd.DataFrame:
-    """Lista de CEDEARs: columnas ticker (símbolo en Yahoo/EE.UU.), nombre, tipo (accion/etf)."""
+    """Lista de CEDEARs. Columnas: ticker (símbolo en Yahoo/EE.UU.), simbolo_byma, nombre,
+    tipo (accion/etf), ratio y fuente. Solo ``ticker`` es obligatoria."""
     df = pd.read_csv(path, comment="#", dtype=str).fillna("")
+    for col in UNIVERSE_COLUMNS:
+        if col not in df.columns:
+            df[col] = ""
     df["ticker"] = df["ticker"].str.strip().str.upper()
-    df["tipo"] = df["tipo"].str.strip().str.lower()
+    df["tipo"] = df["tipo"].str.strip().str.lower().replace("", "accion")
+    df = df[df["ticker"] != ""]
     return df.drop_duplicates("ticker").reset_index(drop=True)
 
 

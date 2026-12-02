@@ -11,6 +11,7 @@ settings:
   excluded_sectors: []
   excluded_countries: []
   min_market_cap_musd: 2000
+  min_volume_ars_mm: 0            # monto operado mínimo en BYMA (millones de pesos, última rueda)
   cache_hours: 24
   sector_exemptions:
     Financial Services: [current_ratio, gross_margin, operating_margin, ebitda, lt_debt_equity,
@@ -44,3 +45,6 @@ filters:
   share_dilution:     {enabled: false, mode: absolute,          operator: "<",  value: 2,   sector_factor: 1.0, percentile: 50, weight: 1}
   eps_positive_years: {enabled: false, mode: absolute,          operator: ">=", value: 4,   sector_factor: 1.0, percentile: 50, weight: 1}
   price_vs_sma200:    {enabled: false, mode: absolute,          operator: ">",  value: 0,   sector_factor: 1.0, percentile: 50, weight: 1}
+  # --- Mercado argentino (data912) ---
+  volumen_ars_mm:     {enabled: false, mode: absolute, operator: ">",  value: 50,  sector_factor: 1.0, percentile: 50, weight: 1}
+  premio_ccl:         {enabled: false, mode: absolute, operator: "<",  value: 3,   sector_factor: 1.0, percentile: 50, weight: 1}

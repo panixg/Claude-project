@@ -9,9 +9,11 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from cedear_screener.data import cache_timestamp, get_data, load_universe
+from cedear_screener import charts
+from cedear_screener.data import cache_timestamp, get_data, load_universe, read_cache
 from cedear_screener.export import results_view, to_excel
-from cedear_screener.metrics import METRICS
+from cedear_screener.local_market import build_local_table, build_universe, local_cache_timestamp, save_universe
+from cedear_screener.metrics import METRICS, annual_history
 from cedear_screener.screener import MODES, build_table, dump_config, evaluate, load_config, normalize_config
 
 ROOT = Path(__file__).resolve().parent
@@ -24,17 +26,21 @@ st.set_page_config(page_title="Screener de CEDEARs", page_icon="📈", layout="w
 # ----------------------------------------------------------------------------- datos
 
 @st.cache_data(show_spinner=False)
-def load_table(tickers: tuple[str, ...], cache_hours: float, refresh_token: int) -> pd.DataFrame:
+def load_raw(tickers: tuple[str, ...], cache_hours: float, refresh_token: int) -> dict:
     bar = st.progress(0.0, text="Descargando datos de Yahoo Finance…")
 
     def progress(done: int, total: int, tk: str) -> None:
-        bar.progress(done / max(total, 1), text=f"Descargando datos {done}/{total} {tk}")
+        bar.progress(done / max(total, 1), text=f"Descargando datos fundamentales {done}/{total} {tk}")
 
     raw = get_data(list(tickers), max_age_hours=cache_hours, force_refresh=refresh_token > 0,
                    progress=progress)
     bar.empty()
-    universe = load_universe()
-    return build_table(universe[universe["ticker"].isin(tickers)], raw)
+    return raw
+
+
+@st.cache_data(show_spinner="Descargando precios de BYMA…", ttl=15 * 60)
+def load_local(universe: pd.DataFrame, usd_prices: pd.Series, refresh_token: int):
+    return build_local_table(universe, usd_prices, max_age_minutes=0 if refresh_token else 15)
 
 
 # ----------------------------------------------------------------------- configuración
@@ -68,6 +74,10 @@ with st.sidebar.expander("Opciones generales", expanded=False):
         "Mínimo de empresas para comparar contra el sector", min_value=1, step=1,
         value=int(settings["min_companies_per_sector"]),
         help="Si un sector tiene menos empresas, se compara contra todo el universo.")
+    settings["min_volume_ars_mm"] = st.number_input(
+        "Volumen mínimo en BYMA (millones de pesos)", min_value=0.0, step=10.0,
+        value=float(settings.get("min_volume_ars_mm", 0)),
+        help="Monto operado en la última rueda. Sirve para descartar CEDEARs que casi no se operan.")
     settings["include_etfs"] = st.checkbox("Incluir ETFs", value=bool(settings["include_etfs"]))
 
 st.title("Screener fundamental de CEDEARs")
@@ -79,7 +89,7 @@ filter_rows = pd.DataFrame([
     for k, f in base_cfg["filters"].items()
 ]).set_index("clave")
 edited = filters_box.data_editor(
-    filter_rows, key=f"filters-{editor_key}", hide_index=True, use_container_width=True,
+    filter_rows, key=f"filters-{editor_key}", hide_index=True, width="stretch",
     disabled=["Indicador"],
     column_config={
         "Activo": st.column_config.CheckboxColumn(width="small"),
@@ -117,16 +127,36 @@ if "refresh" not in st.session_state:
     st.session_state.refresh = 0
 if st.sidebar.button("🔄 Volver a descargar los datos"):
     st.session_state.refresh += 1
-    load_table.clear()
+    load_raw.clear()
+    load_local.clear()
+if st.sidebar.button("📋 Actualizar lista de CEDEARs",
+                     help="Regenera data/cedears.csv con la lista oficial de Comafi y los CEDEARs que cotizan "
+                          "en BYMA. Los agregados a mano (fuente = manual) se conservan."):
+    with st.spinner("Descargando la lista de CEDEARs…"):
+        try:
+            new_universe = build_universe(load_universe())
+            save_universe(new_universe)
+            st.sidebar.success(f"Lista actualizada: {len(new_universe)} CEDEARs.")
+            load_local.clear()
+            st.rerun()
+        except Exception as exc:  # noqa: BLE001
+            st.sidebar.error(f"No se pudo actualizar la lista: {exc}")
 
-table = load_table(tickers, float(settings["cache_hours"]), st.session_state.refresh)
+raw = load_raw(tickers, float(settings["cache_hours"]), st.session_state.refresh)
+usd_prices = pd.Series({tk: (r.get("info") or {}).get("currentPrice") for tk, r in raw.items()}, dtype=float)
+local, local_summary = load_local(universe, usd_prices, st.session_state.refresh)
+table = build_table(universe, raw, local)
 results, bench = evaluate(table, cfg)
 errors = table[table["error"].fillna("") != ""]
 
-ts = cache_timestamp(list(tickers))
-st.caption(
-    f"Fuente: Yahoo Finance · datos de {datetime.fromtimestamp(ts):%d/%m/%Y %H:%M}" if ts else "Fuente: Yahoo Finance"
-)
+ts, ts_local = cache_timestamp(list(tickers)), local_cache_timestamp()
+sources = [f"Yahoo Finance ({datetime.fromtimestamp(ts):%d/%m %H:%M})" if ts else "Yahoo Finance"]
+if local_summary["ok_precios"]:
+    sources.append(f"BYMA vía data912 ({datetime.fromtimestamp(ts_local):%d/%m %H:%M})" if ts_local
+                   else "BYMA vía data912")
+st.caption("Fuentes: " + " · ".join(sources) + " · ratios: Comafi")
+if not local_summary["ok_precios"]:
+    st.warning("No se pudieron descargar los precios de BYMA (data912). Se muestran solo los datos fundamentales.")
 if not errors.empty:
     with st.expander(f"⚠️ Sin datos para {len(errors)} tickers"):
         st.write(", ".join(errors["ticker"]))
@@ -138,10 +168,14 @@ c1, c2, c3, c4 = st.columns(4)
 c1.metric("Empresas analizadas", len(results))
 c2.metric("Cumplen todos los filtros", int(results["cumple_todo"].sum()) if len(results) else 0)
 c3.metric("Filtros activos", len(active))
-c4.metric("Sectores", results["sector"].nunique() if len(results) else 0)
+ccl_ref = local_summary["ccl_referencia"]
+c4.metric("CCL de referencia", f"$ {ccl_ref:,.2f}" if pd.notna(ccl_ref) else "s/d",
+          help="Mediana del CCL implícito de los 30 CEDEARs más operados. "
+               + (f"Dólar CCL según dolarapi: $ {local_summary['ccl_dolarapi']:,.2f}"
+                  if pd.notna(local_summary["ccl_dolarapi"]) else ""))
 
-tab_rank, tab_detail, tab_sector, tab_help = st.tabs(
-    ["🏆 Ranking", "🔍 Detalle por empresa", "🏭 Sectores", "ℹ️ Indicadores"])
+tab_rank, tab_detail, tab_map, tab_sector, tab_help = st.tabs(
+    ["🏆 Ranking", "🔍 Detalle por empresa", "🗺️ Mapa", "🏭 Sectores", "ℹ️ Indicadores"])
 
 # ---------------------------------------------------------------------------- ranking
 with tab_rank:
@@ -161,12 +195,20 @@ with tab_rank:
 
     shown = results_view(view, cfg, show_all_metrics=all_metrics).drop(columns=["industria", "cumple_todo"])
     st.dataframe(
-        shown, hide_index=True, use_container_width=True, height=600,
+        shown, hide_index=True, width="stretch", height=600,
         column_config={
             "ranking": st.column_config.NumberColumn("#", width="small"),
             "puntaje": st.column_config.ProgressColumn("Puntaje", min_value=0, max_value=100, format="%.0f"),
+            "simbolo_byma": st.column_config.TextColumn("BYMA"),
             "precio_usd": st.column_config.NumberColumn("Precio USD", format="%.2f"),
             "market_cap_musd": st.column_config.NumberColumn("Cap. (MUSD)", format="%,.0f"),
+            "precio_ars": st.column_config.NumberColumn("Precio CEDEAR $", format="%,.2f"),
+            "ratio": st.column_config.NumberColumn("Ratio", format="%.2f",
+                                                   help="CEDEARs equivalentes a 1 acción"),
+            "volumen_ars_mm": st.column_config.NumberColumn("Volumen BYMA (M$)", format="%,.1f"),
+            "premio_ccl": st.column_config.NumberColumn(
+                "Premio vs CCL %", format="%+.2f",
+                help="Positivo: el CEDEAR está caro respecto de la acción en EE.UU. Negativo: barato."),
             "fallas": st.column_config.TextColumn("No cumple", width="medium"),
         },
     )
@@ -187,6 +229,38 @@ with tab_detail:
         st.subheader(f"{row['nombre']} ({tk})")
         st.caption(f"{row['sector']} · {row['industria']} · {row['pais']} · "
                    f"Puntaje {row['puntaje']:.0f} · cumple {row['cumplidos']}")
+
+        def fmt(v, pattern):
+            return pattern.format(v) if pd.notna(v) else "s/d"
+
+        m1, m2, m3, m4, m5 = st.columns(5)
+        m1.metric(f"CEDEAR {row.get('simbolo_byma') or ''}", fmt(row.get("precio_ars"), "$ {:,.2f}"),
+                  fmt(row.get("variacion_dia"), "{:+.2f}%") if pd.notna(row.get("variacion_dia")) else None)
+        m2.metric("Acción en EE.UU.", fmt(row.get("precio_usd"), "US$ {:,.2f}"))
+        r = row.get("ratio")
+        ratio_txt = "s/d" if pd.isna(r) or r <= 0 else (f"{r:g}:1" if r >= 1 else f"1:{round(1 / r):g}")
+        m3.metric("Ratio", ratio_txt, help="Cantidad de CEDEARs equivalentes a una acción."
+                  + (" Estimado a partir de los precios: verificalo." if row.get("fuente") == "estimado" else ""))
+        m4.metric("CCL implícito", fmt(row.get("ccl_implicito"), "$ {:,.2f}"))
+        m5.metric("Premio vs CCL", fmt(row.get("premio_ccl"), "{:+.2f}%"),
+                  help="Positivo = pagás el CEDEAR más caro que la acción en EE.UU. al CCL de referencia.")
+        if pd.notna(row.get("volumen_ars_mm")):
+            st.caption(f"Monto operado en BYMA en la última rueda: $ {row['volumen_ars_mm']:,.1f} millones")
+
+        raw_tk = raw.get(tk) or read_cache(tk)
+        hist = annual_history(raw_tk) if raw_tk else pd.DataFrame()
+        if not charts.is_empty_history(hist):
+            g1, g2, g3 = st.columns(3)
+            g1.plotly_chart(charts.revenue_income_chart(hist), width="stretch")
+            g2.plotly_chart(charts.margins_chart(hist), width="stretch")
+            g3.plotly_chart(charts.eps_chart(hist), width="stretch")
+
+        pct_keys = active or [k for k in METRICS if not METRICS[k].get("local")][:10]
+        pct = charts.sector_percentiles(results, tk, pct_keys)
+        if not pct.empty:
+            st.plotly_chart(charts.sector_position_chart(pct, row["sector"]), width="stretch")
+            st.caption("Compara la empresa con las demás de su sector en el universo de CEDEARs, "
+                       "para los filtros activos. 100 = la mejor del sector en ese indicador.")
         sector_col = f"Sector ({'mediana' if settings['sector_benchmark'] == 'median' else 'promedio'})"
         detail = []
         for k, meta in METRICS.items():
@@ -202,12 +276,35 @@ with tab_detail:
                 "Resultado": row.get(f"ok_{k}", "—") if f.get("enabled") else "—",
                 "Qué mide": meta["desc"],
             })
-        st.dataframe(pd.DataFrame(detail), hide_index=True, use_container_width=True,
+        st.dataframe(pd.DataFrame(detail), hide_index=True, width="stretch",
                      column_config={"Valor": st.column_config.NumberColumn(format="%.2f"),
                                     sector_col: st.column_config.NumberColumn(format="%.2f")})
         if pd.notna(row.get("anios_historia")) and row["anios_historia"] < 5:
             st.caption(f"Los crecimientos se calcularon con {row['anios_historia']:.1f} años de historia "
                        "(Yahoo Finance suele dar 4 años de balances anuales).")
+
+# ---------------------------------------------------------------------------- mapa
+with tab_map:
+    if results.empty:
+        st.info("No hay datos.")
+    else:
+        keys = list(METRICS)
+        a1, a2, a3, a4 = st.columns([1, 1, 1, 1])
+        x = a1.selectbox("Eje horizontal", keys, index=keys.index("pe"), format_func=lambda k: METRICS[k]["label"])
+        y = a2.selectbox("Eje vertical", keys, index=keys.index("roic"), format_func=lambda k: METRICS[k]["label"])
+        map_sectors = a3.multiselect("Sectores ", sorted(results["sector"].dropna().unique()), placeholder="Todos")
+        clip = a4.toggle("Ocultar valores extremos", value=True,
+                         help="Oculta el 3% de valores más altos y más bajos de cada eje para que se lea mejor.")
+        data = results[results["sector"].isin(map_sectors)] if map_sectors else results
+        fig, hidden = charts.universe_scatter(data, x, y, clip=clip)
+        st.plotly_chart(fig, width="stretch")
+        notes = ["Se rotulan las empresas que cumplen todos los filtros."]
+        if hidden:
+            notes.append(f"{hidden} empresas con valores extremos ocultas.")
+        missing = int(data[[x, y]].isna().any(axis=1).sum())
+        if missing:
+            notes.append(f"{missing} sin dato en alguno de los dos indicadores.")
+        st.caption(" ".join(notes))
 
 # ---------------------------------------------------------------------------- sectores
 with tab_sector:
@@ -219,7 +316,7 @@ with tab_sector:
                    f"{settings['min_companies_per_sector']} empresas usan el valor de todo el universo.")
         st.dataframe(
             pd.concat([counts, bench.round(2)], axis=1).rename(columns={k: v["label"] for k, v in METRICS.items()}),
-            use_container_width=True)
+            width="stretch")
 
 # ---------------------------------------------------------------------------- ayuda
 with tab_help:
@@ -239,5 +336,5 @@ porcentaje de peso cumplido sobre el total aplicable (0 a 100). Los filtros que 
     st.dataframe(pd.DataFrame([{"Indicador": v["label"], "Unidad": v["unit"],
                                 "Mejor si es": "más alto" if v["higher_is_better"] else "más bajo",
                                 "Descripción": v["desc"]} for v in METRICS.values()]),
-                 hide_index=True, use_container_width=True)
+                 hide_index=True, width="stretch")
     st.caption("Herramienta de análisis. No constituye una recomendación de inversión.")

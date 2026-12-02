@@ -28,6 +28,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "excluded_sectors": [],
     "excluded_countries": [],
     "min_market_cap_musd": 0,
+    "min_volume_ars_mm": 0,
     "cache_hours": 24,
     "sector_exemptions": {},
 }
@@ -84,8 +85,12 @@ def dump_config(cfg: dict[str, Any]) -> str:
 # Construcción de la tabla de indicadores
 # ---------------------------------------------------------------------------
 
-def build_table(universe: pd.DataFrame, raw_data: dict[str, dict[str, Any]]) -> pd.DataFrame:
-    """Una fila por ticker con todos los indicadores calculados."""
+def build_table(universe: pd.DataFrame, raw_data: dict[str, dict[str, Any]],
+                local: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Una fila por ticker con todos los indicadores calculados.
+
+    ``local``: tabla de mercado argentino indexada por ticker (ver ``local_market.build_local_table``).
+    """
     rows = []
     for _, u in universe.iterrows():
         raw = raw_data.get(u["ticker"])
@@ -97,8 +102,11 @@ def build_table(universe: pd.DataFrame, raw_data: dict[str, dict[str, Any]]) -> 
             continue
         m = compute_metrics(raw)
         m["nombre"] = m["nombre"] or u.get("nombre", "")
-        rows.append({"ticker": u["ticker"], "tipo": u.get("tipo", ""), "error": "", **m})
+        rows.append({"ticker": u["ticker"], "tipo": u.get("tipo", ""), "fuente": u.get("fuente", ""),
+                     "error": "", **m})
     df = pd.DataFrame(rows)
+    if local is not None and not local.empty and not df.empty:
+        df = df.join(local, on="ticker", rsuffix="_local")
     for key in METRICS:
         if key not in df.columns:
             df[key] = math.nan
@@ -116,6 +124,8 @@ def apply_universe_settings(df: pd.DataFrame, settings: dict[str, Any]) -> pd.Da
         out = out[~out["pais"].isin(settings["excluded_countries"])]
     if settings["min_market_cap_musd"]:
         out = out[out["market_cap_musd"].fillna(0) >= float(settings["min_market_cap_musd"])]
+    if settings.get("min_volume_ars_mm"):
+        out = out[out["volumen_ars_mm"].fillna(0) >= float(settings["min_volume_ars_mm"])]
     return out.reset_index(drop=True)
 
 

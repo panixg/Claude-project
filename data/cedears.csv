@@ -1,188 +1,345 @@
-# Lista de activos subyacentes con CEDEAR en BYMA.
-# ticker = símbolo en Yahoo Finance / mercado de origen (puede diferir del símbolo del CEDEAR en BYMA,
-#          ej. Berkshire es BRK-B en Yahoo).
-# Lista armada a mano: verificala y completala contra la lista oficial de BYMA / Comafi / CNV.
-ticker,nombre,tipo
-AAPL,Apple,accion
-MSFT,Microsoft,accion
-GOOGL,Alphabet,accion
-AMZN,Amazon,accion
-META,Meta Platforms,accion
-NVDA,NVIDIA,accion
-TSLA,Tesla,accion
-NFLX,Netflix,accion
-AMD,Advanced Micro Devices,accion
-INTC,Intel,accion
-IBM,IBM,accion
-ORCL,Oracle,accion
-CSCO,Cisco,accion
-QCOM,Qualcomm,accion
-TXN,Texas Instruments,accion
-AVGO,Broadcom,accion
-ADBE,Adobe,accion
-CRM,Salesforce,accion
-NOW,ServiceNow,accion
-INTU,Intuit,accion
-MU,Micron,accion
-AMAT,Applied Materials,accion
-LRCX,Lam Research,accion
-ADI,Analog Devices,accion
-ASML,ASML,accion
-TSM,Taiwan Semiconductor,accion
-ARM,Arm Holdings,accion
-PLTR,Palantir,accion
-SNOW,Snowflake,accion
-CRWD,CrowdStrike,accion
-PANW,Palo Alto Networks,accion
-NET,Cloudflare,accion
-DOCU,DocuSign,accion
-ZM,Zoom,accion
-SHOP,Shopify,accion
-SPOT,Spotify,accion
-UBER,Uber,accion
-ABNB,Airbnb,accion
-SNAP,Snap,accion
-PINS,Pinterest,accion
-TWLO,Twilio,accion
-ROKU,Roku,accion
-RBLX,Roblox,accion
-U,Unity Software,accion
-COIN,Coinbase,accion
-MSTR,Strategy (MicroStrategy),accion
-HOOD,Robinhood,accion
-PYPL,PayPal,accion
-XYZ,Block,accion
-EBAY,eBay,accion
-ETSY,Etsy,accion
-MELI,MercadoLibre,accion
-GLOB,Globant,accion
-SE,Sea Limited,accion
-ACN,Accenture,accion
-INFY,Infosys,accion
-HPQ,HP Inc,accion
-DELL,Dell Technologies,accion
-EA,Electronic Arts,accion
-BABA,Alibaba,accion
-JD,JD.com,accion
-BIDU,Baidu,accion
-PDD,PDD Holdings,accion
-NIO,NIO,accion
-SONY,Sony,accion
-TM,Toyota,accion
-HMC,Honda,accion
-SAP,SAP,accion
-NVS,Novartis,accion
-AZN,AstraZeneca,accion
-GSK,GSK,accion
-UL,Unilever,accion
-BP,BP,accion
-SHEL,Shell,accion
-TTE,TotalEnergies,accion
-RIO,Rio Tinto,accion
-BHP,BHP,accion
-VALE,Vale,accion
-PBR,Petrobras,accion
-ITUB,Itaú Unibanco,accion
-BBD,Banco Bradesco,accion
-ABEV,Ambev,accion
-ERJ,Embraer,accion
-GGB,Gerdau,accion
-SID,CSN,accion
-NU,Nu Holdings,accion
-XP,XP Inc,accion
-STNE,StoneCo,accion
-PAGS,PagSeguro,accion
-CX,Cemex,accion
-AMX,America Movil,accion
-HSBC,HSBC,accion
-SAN,Banco Santander,accion
-BBVA,BBVA,accion
-JPM,JPMorgan Chase,accion
-BAC,Bank of America,accion
-C,Citigroup,accion
-WFC,Wells Fargo,accion
-GS,Goldman Sachs,accion
-MS,Morgan Stanley,accion
-AXP,American Express,accion
-V,Visa,accion
-MA,Mastercard,accion
-BRK-B,Berkshire Hathaway,accion
-BLK,BlackRock,accion
-SCHW,Charles Schwab,accion
-USB,U.S. Bancorp,accion
-KO,Coca-Cola,accion
-PEP,PepsiCo,accion
-MCD,McDonald's,accion
-SBUX,Starbucks,accion
-YUM,Yum! Brands,accion
-WMT,Walmart,accion
-COST,Costco,accion
-TGT,Target,accion
-HD,Home Depot,accion
-LOW,Lowe's,accion
-NKE,Nike,accion
-DIS,Walt Disney,accion
-T,AT&T,accion
-VZ,Verizon,accion
-TMUS,T-Mobile US,accion
-PG,Procter & Gamble,accion
-CL,Colgate-Palmolive,accion
-KMB,Kimberly-Clark,accion
-MO,Altria,accion
-PM,Philip Morris,accion
-DEO,Diageo,accion
-BUD,AB InBev,accion
-MDLZ,Mondelez,accion
-KHC,Kraft Heinz,accion
-GIS,General Mills,accion
-JNJ,Johnson & Johnson,accion
-PFE,Pfizer,accion
-MRK,Merck,accion
-ABBV,AbbVie,accion
-LLY,Eli Lilly,accion
-BMY,Bristol-Myers Squibb,accion
-AMGN,Amgen,accion
-GILD,Gilead,accion
-MRNA,Moderna,accion
-BIIB,Biogen,accion
-ABT,Abbott,accion
-MDT,Medtronic,accion
-TMO,Thermo Fisher,accion
-DHR,Danaher,accion
-UNH,UnitedHealth,accion
-CVS,CVS Health,accion
-XOM,Exxon Mobil,accion
-CVX,Chevron,accion
-COP,ConocoPhillips,accion
-OXY,Occidental,accion
-SLB,SLB (Schlumberger),accion
-HAL,Halliburton,accion
-VIST,Vista Energy,accion
-GE,GE Aerospace,accion
-BA,Boeing,accion
-CAT,Caterpillar,accion
-DE,Deere,accion
-MMM,3M,accion
-HON,Honeywell,accion
-LMT,Lockheed Martin,accion
-RTX,RTX,accion
-UPS,UPS,accion
-FDX,FedEx,accion
-F,Ford,accion
-GM,General Motors,accion
-RACE,Ferrari,accion
-DAL,Delta Air Lines,accion
-NEM,Newmont,accion
-B,Barrick Mining,accion
-FCX,Freeport-McMoRan,accion
-BKNG,Booking Holdings,accion
-SPY,SPDR S&P 500 ETF,etf
-QQQ,Invesco QQQ,etf
-DIA,SPDR Dow Jones ETF,etf
-IWM,iShares Russell 2000,etf
-EEM,iShares MSCI Emerging Markets,etf
-EWZ,iShares MSCI Brazil,etf
-XLE,Energy Select Sector SPDR,etf
-XLF,Financial Select Sector SPDR,etf
-GLD,SPDR Gold Shares,etf
-ARKK,ARK Innovation ETF,etf
+# Lista de CEDEARs (activo subyacente con cotización en EE.UU.)
+# ticker       símbolo en Yahoo Finance / EE.UU.
+# simbolo_byma símbolo del CEDEAR en BYMA (en pesos)
+# ratio        cantidad de CEDEARs equivalentes a 1 acción (0.25 = 1 CEDEAR equivale a 4 acciones)
+# fuente       comafi (ratio oficial) | data912 (ratio deducido del CCL publicado por data912) |
+#              estimado (ratio deducido con el CCL de referencia; verificarlo) | manual (agregado a mano,
+#              se conserva al actualizar) | lista anterior (no aparece en las fuentes automáticas)
+# Se regenera con:  python cli.py --actualizar-lista   (o el botón de la app)
+ticker,simbolo_byma,nombre,tipo,ratio,fuente
+AAL,AAL,American Airlines Group Inc,accion,2.0,comafi
+AAP,AAP,Advanced Auto Parts Inc,accion,14.0,comafi
+AAPL,AAPL,Apple Inc,accion,20.0,comafi
+ABBV,ABBV,Abbvie Inc,accion,10.0,comafi
+ABEV,ABEV,Ambev Sa-Adr,accion,0.3333,comafi
+ABNB,ABNB,Airbnb,accion,15.0,data912
+ABT,ABT,Abbott Laboratories,accion,4.0,comafi
+ACN,ACN,Accenture Plc,accion,75.0,comafi
+ADBE,ADBE,Adobe Inc,accion,44.0,comafi
+ADI,ADI,Analog Devices Inc,accion,15.0,comafi
+ADP,ADP,Automatic Data Processing,accion,6.0,comafi
+AEG,AEG,Aegon Ltd Npv,accion,1.0,comafi
+AEM,AEM,Agnico Eagle Mines Ltd,accion,6.0,comafi
+AGRO,ADGO,Adecoagro Sa,accion,1.0,comafi
+AIG,AIG,American International Group,accion,5.0,comafi
+AKO-B,AKO.B,Embotelladora Andina S.A.,accion,1.0,comafi
+AMAT,AMAT,Applied Materials Inc,accion,5.0,comafi
+AMD,AMD,Advanced Micro Devices,accion,10.0,comafi
+AMGN,AMGN,Amgen Inc,accion,30.0,comafi
+AMX,AMX,America Movil-Spn Adr,accion,1.0,comafi
+AMZN,AMZN,Amazon.Com Inc,accion,144.0,comafi
+ANF,ANF,Abercrombie & Fitch Co-Cl A,accion,1.0,comafi
+ARCO,ARCO,Arcos Dorados Holdings Inc-A,accion,0.5,comafi
+ARM,ARM,Arm Holdings Plc,accion,27.0,comafi
+ASML,ASML,ASML,accion,146.0,estimado
+ASR,ASR,Grupo Aeroportuario Sur-Adr,accion,20.0,comafi
+AVGO,AVGO,Broadcom Inc,accion,39.0,comafi
+AVY,AVY,Avery Dennison Corp,accion,18.0,comafi
+AXP,AXP,American Express Co,accion,15.0,comafi
+AZN,AZN,Astrazeneca Plc-Spons Adr,accion,2.0,comafi
+B,B,Barrick Mining,accion,2.0,estimado
+BA,BA,Boeing Co/The,accion,24.0,comafi
+BABA,BABA,Alibaba Group Holding-Sp Adr,accion,9.0,comafi
+BAC,BAC,Bank Of America Corp,accion,4.0,comafi
+BAK,BAK,Braskem Sa,accion,2.0,comafi
+BB,BB,Blackberry Ltd,accion,3.0,comafi
+BBD,BBD,Banco Bradesco-Adr,accion,1.0,comafi
+BBVA,BBVA,Banco Bilbao Vizcaya-Sp Adr,accion,1.0,comafi
+BCS,BCS,Barclays Plc-Spons Adr,accion,1.0,comafi
+BG,BNG,Bunge Global Sa Npv,accion,5.0,comafi
+BHP,BHP,Bhp Group Ltd-Spon Adr,accion,2.0,comafi
+BIDU,BIDU,Baidu Inc - Spon Adr,accion,11.0,comafi
+BIIB,BIIB,Biogen Inc,accion,13.0,comafi
+BIOX,BIOX,Bioceres Crop Solutions Corp,accion,1.0,comafi
+BK,BK,Bank Of New York Mellon Corp,accion,2.0,comafi
+BKNG,BKNG,Booking Holdings Inc.,accion,700.0,comafi
+BKR,BKR,Baker Hughes Co.,accion,7.0,comafi
+BLK,,BlackRock,accion,,lista anterior
+BMY,BMY,Bristol-Myers Squibb Co,accion,3.0,comafi
+BP,BP,Bp Plc-Spons Adr,accion,5.0,comafi
+BRFS,BRFS,Brf Sa-Adr,accion,0.3333,comafi
+BRK-B,BRKB,Berkshire Hathaway Inc-Cl B,accion,22.0,comafi
+BSBR,BSBR,Banco Santander Brasil-Ads,accion,1.0,comafi
+BUD,,AB InBev,accion,,lista anterior
+C,C,Citigroup Inc,accion,3.0,comafi
+CAAP,CAAP,Corp America Airports Sa,accion,0.25,comafi
+CAH,CAH,Cardinal Health Inc,accion,3.0,comafi
+CAR,CAR,Avis Budget Group Inc,accion,26.0,comafi
+CAT,CAT,Caterpillar Inc,accion,20.0,comafi
+CBD,CBD,Cia Brasileira De Dis- Adr,accion,1.0,comafi
+CCL,CCL,Carnival Corp.,accion,3.0,comafi
+CDE,CDE,Coeur Mining Inc,accion,1.0,comafi
+CL,CL,Colgate-Palmolive Co,accion,3.0,comafi
+COIN,COIN,Coinbase Global Inc,accion,27.0,comafi
+COP,COP,ConocoPhillips,accion,25.0,estimado
+COST,COST,Costco Wholesale Corp,accion,48.0,comafi
+CRM,CRM,Salesforce Inc,accion,18.0,comafi
+CRWD,CRWD,CrowdStrike,accion,79.0,estimado
+CSCO,CSCO,Cisco Systems Inc,accion,5.0,comafi
+CVS,CVS,Cvs Health Corp.,accion,15.0,comafi
+CVX,CVX,Chevron Corp,accion,16.0,comafi
+CX,CX,Cemex Sab-Spons Adr Part Cer,accion,1.0,comafi
+DAL,DAL,Delta Air Lines Inc.,accion,8.0,comafi
+DD,DD,Dupont De Nemours Inc,accion,5.0,comafi
+DE,DE,Deere & Co,accion,40.0,comafi
+DELL,DELL,Dell Technologies,accion,74.0,estimado
+DEO,DEO,Diageo Plc-Sponsored Adr,accion,6.0,comafi
+DESP,DESP,Despegar.Com Corp,accion,1.0,comafi
+DHR,DHR,Danaher Corp.,accion,54.0,comafi
+DIS,DISN,Walt Disney Co/The,accion,12.0,comafi
+DOCU,DOCU,Docusign Inc,accion,22.0,comafi
+DOW,DOW,Dow Inc,accion,6.0,comafi
+E,E,Eni Spa-Sponsored Adr,accion,4.0,comafi
+EA,EA,Electronic Arts Inc,accion,14.0,comafi
+EBAY,EBAY,Ebay Inc,accion,2.0,comafi
+EBR,EBR,Centrais Eletricas Br-Sp Adr,accion,0.25,comafi
+EFX,EFX,Equifax Inc,accion,16.0,comafi
+ELP,ELP,Companhia Paranaense De Energia-Copel - Pref.,accion,0.3333,comafi
+EQNR,EQNR,Equinor Asa,accion,6.0,comafi
+ERIC,ERIC,Ericsson (Lm) Tel-Sp Adr,accion,2.0,comafi
+ERJ,ERJ,Embraer Sa-Spon Adr,accion,1.0,comafi
+ETSY,ETSY,Etsy Inc,accion,16.0,comafi
+F,F,Ford,accion,1.0,data912
+FCX,FCX,Freeport-Mcmoran Inc,accion,3.0,comafi
+FDX,FDX,Fedex Corp,accion,10.0,comafi
+FMCC,FMCC,Freddie Mac,accion,1.0,comafi
+FMX,FMX,Fomento Economico Mex-Sp Adr,accion,6.0,comafi
+FNMA,FNMA,Fannie Mae,accion,1.0,comafi
+FSLR,FSLR,First Solar Inc,accion,18.0,comafi
+GE,GE,Ge Aerospace,accion,8.0,comafi
+GFI,GFI,Gold Fields Ltd-Spons Adr,accion,1.0,comafi
+GGB,GGB,Gerdau Sa -Spon Adr,accion,0.25,comafi
+GILD,GILD,Gilead Sciences Inc,accion,4.0,comafi
+GIS,,General Mills,accion,,lista anterior
+GLOB,GLOB,Globant Sa,accion,18.0,comafi
+GLW,GLW,Corning Inc,accion,4.0,comafi
+GM,GM,General Motors Co,accion,6.0,comafi
+GOLD,GOLD,Barrick Gold Corp,accion,2.0,comafi
+GOOGL,GOOGL,Alphabet Inc-Cl A,accion,58.0,comafi
+GPRK,GPRK,Geopark Ltd,accion,1.0,comafi
+GRMN,GRMN,Garmin Ltd,accion,3.0,comafi
+GS,GS,Goldman Sachs Group Inc,accion,13.0,comafi
+GSK,GSK,Gsk Plc,accion,4.0,comafi
+GT,GT,Goodyear Tire & Rubber Co./The,accion,2.0,comafi
+HAL,HAL,Halliburton Co,accion,2.0,comafi
+HD,HD,Home Depot Inc,accion,32.0,comafi
+HDB,HDB,Hdfc Bank Ltd-Adr,accion,2.0,comafi
+HL,HL,Hecla Mining Co,accion,1.0,comafi
+HMC,HMC,Honda Motor Co Ltd-Spons Adr,accion,1.0,comafi
+HMY,HMY,Harmony Gold Mng-Spon Adr,accion,1.0,comafi
+HNHPF,HHPD LI,Hon Hai Precision-Gdr Reg S,accion,2.0,comafi
+HOG,HOG,Harley-Davidson Inc,accion,3.0,comafi
+HON,HON,Honeywell International Inc,accion,8.0,comafi
+HOOD,HOOD,Robinhood,accion,29.0,estimado
+HPQ,HPQ,Hp Inc,accion,1.0,comafi
+HSBC,HSBC,Hsbc Holdings Plc-Spons Adr,accion,2.0,comafi
+HSY,HSY,Hershey Co/The,accion,21.0,comafi
+HWM,HWM,Howmet Aerospace Inc,accion,1.0,comafi
+IBM,IBM,Intl Business Machines Corp,accion,15.0,comafi
+IBN,IBN,Icici Bank Ltd-Spon Adr,accion,1.0,comafi
+IFF,IFF,Intl Flavors & Fragrances,accion,12.0,comafi
+INFY,INFY,Infosys Ltd-Sp Adr,accion,1.0,comafi
+ING,ING,Ing Groep N.V.-Sponsored Adr,accion,3.0,comafi
+INTC,INTC,Intel Corp,accion,5.0,comafi
+INTU,,Intuit,accion,,lista anterior
+IP,IP,International Paper Co,accion,4.0,comafi
+ISRG,ISRG,Intuitive Surgical Inc.,accion,90.0,comafi
+ITUB,ITUB,Itau Unibanco H-Spon Prf Adr,accion,1.0,comafi
+JCI,JCI,Johnson Controls Internation,accion,2.0,comafi
+JD,JD,Jd.Com Inc-Adr,accion,4.0,comafi
+JMIA,JMIA,,accion,1.0,data912
+JNJ,JNJ,Johnson & Johnson,accion,15.0,comafi
+JPM,JPM,Jpmorgan Chase & Co,accion,15.0,comafi
+KB,KB,Kb Financial Group Inc-Adr,accion,2.0,comafi
+KEP,KEP,Korea Elec Power Corp-Sp Adr,accion,1.0,comafi
+KGC,KGC,Kinross Gold Corp,accion,1.0,comafi
+KHC,,Kraft Heinz,accion,,lista anterior
+KMB,KMB,Kimberly-Clark Corp,accion,6.0,comafi
+KO,KO,Coca-Cola Co/The,accion,5.0,comafi
+KOF,KOFM,Coca-Cola Femsa Sab-Sp Adr,accion,2.0,comafi
+LAC,LAC,Lithium Americas Corp,accion,1.0,comafi
+LAR,LAR,Lithium Argentina Ag.,accion,1.0,comafi
+LLY,LLY,Eli Lilly & Co,accion,56.0,comafi
+LMT,LMT,Lockheed Martin Corp,accion,20.0,comafi
+LND,LND,Brasilagro - Co Brasileira De Propriedades Agricolas,accion,1.0,comafi
+LOW,,Lowe's,accion,,lista anterior
+LRCX,LRCX,Lam Research Corp,accion,56.0,comafi
+LUKOY,LKOD,Lukoil Pjsc-Spon Adr,accion,4.0,comafi
+LVS,LVS,Las Vegas Sands Corp,accion,2.0,comafi
+LYG,LYG,Lloyds Banking Group Plc-Adr,accion,2.0,comafi
+MA,MA,Mastercard Inc - A,accion,33.0,comafi
+MBT,MBT,Mobile Telesystems-Sp Adr,accion,2.0,comafi
+MCD,MCD,Mcdonald'S Corp,accion,24.0,comafi
+MDLZ,MDLZ,"Mondelez International, Inc.",accion,15.0,comafi
+MDT,MDT,Medtronic Plc,accion,4.0,comafi
+MELI,MELI,Mercadolibre Inc,accion,120.0,comafi
+META,META,Meta Platforms Inc.,accion,24.0,comafi
+MFG,MFG,Mizuho Financial Group-Adr,accion,1.0,comafi
+MMC,MMC,Marsh & Mclennan Cos,accion,16.0,comafi
+MMM,MMM,3M Co,accion,10.0,comafi
+MO,MO,Altria Group Inc,accion,4.0,comafi
+MOS,MOS,,accion,5.0,data912
+MRK,MRK,Merck & Co. Inc.,accion,5.0,comafi
+MRNA,MRNA,Moderna Inc.,accion,19.0,comafi
+MRVL,MRVL,Marvell Technology Inc,accion,14.0,comafi
+MS,MS,Morgan Stanley,accion,41.0,estimado
+MSFT,MSFT,Microsoft Corp,accion,30.0,comafi
+MSI,MSI,Motorola Solutions Inc,accion,20.0,comafi
+MSTR,MSTR,Strategy (MicroStrategy),accion,20.0,data912
+MU,MU,Micron,accion,5.0,data912
+MUFG,MUFG,Mitsubishi Ufj Finl-Spon Adr,accion,1.0,comafi
+MUX,MUX,Mcewen Mining Inc,accion,2.0,comafi
+NEM,NEM,Newmont Corp,accion,3.0,comafi
+NET,,Cloudflare,accion,,lista anterior
+NFLX,NFLX,Netflix Inc,accion,48.0,comafi
+NG,NG,Novagold Resources Inc,accion,0.25,comafi
+NGG,NGG,National Grid Plc-Sp Adr,accion,2.0,comafi
+NIO,NIO,Nio Inc.,accion,4.0,comafi
+NKE,NKE,Nike Inc -Cl B,accion,12.0,comafi
+NMR,NMR,Nomura Holdings Inc-Spon Adr,accion,1.0,comafi
+NOK,NOKA,Nokia Corp-Spon Adr,accion,1.0,comafi
+NOW,NOW,ServiceNow,accion,172.0,estimado
+NSANY,NSAN,Nissan Motor Co Ltd-Spon Adr,accion,1.0,comafi
+NTES,NTES,Netease Inc-Adr,accion,14.0,comafi
+NU,NU,Nu Holdings Ltd/Cayman Islands,accion,2.0,comafi
+NUE,NUE,Nucor Corp,accion,16.0,comafi
+NVDA,NVDA,Nvidia Corp,accion,24.0,comafi
+NVS,NVS,Novartis Ag-Sponsored Adr,accion,4.0,comafi
+NXE,NXE,Nexgen Energy Ltd,accion,1.0,comafi
+OAOFY,ATAD,Tatneft Pao-Sponsored Adr,accion,4.0,comafi
+OGZPY,OGZD,Gazprom Pjsc-Spon Adr,accion,2.0,comafi
+ORANY,ORANY,Orange-Spon Adr,accion,1.0,comafi
+ORCL,ORCL,Oracle Corp,accion,3.0,comafi
+ORLY,ORLY,O'Reilly Automotive Inc.,accion,222.0,comafi
+OXY,OXY,Occidental,accion,5.0,data912
+PAAS,PAAS,Pan American Silver Corp,accion,3.0,comafi
+PAC,PAC,Grupo Aeroportuario Pac-Adr,accion,16.0,comafi
+PAGS,PAGS,Pagseguro Digital Ltd,accion,3.0,comafi
+PANW,PANW,Palo Alto Networks,accion,50.0,data912
+PBI,PBI,Pitney Bowes Inc,accion,1.0,comafi
+PBR,PBR,Petroleo Brasileiro-Spon Adr,accion,1.0,comafi
+PCAR,PCAR,Paccar Inc,accion,3.0,comafi
+PDD,PDD,PDD Holdings,accion,25.0,estimado
+PEP,PEP,Pepsico Inc,accion,18.0,comafi
+PFE,PFE,Pfizer Inc,accion,4.0,comafi
+PG,PG,Procter & Gamble Co/The,accion,15.0,comafi
+PHG,PHG,Koninklijke Philips Nvr- Ny,accion,5.0,comafi
+PINS,PINS,Pinterest Inc.,accion,7.0,comafi
+PKX,PKS,Posco Hondings Inc,accion,3.0,comafi
+PLTR,PLTR,Palantir Technologies Inc,accion,3.0,comafi
+PM,PM,Philip Morris International Inc.,accion,18.0,comafi
+PSO,PSO,Pearson Plc-Sponsored Adr,accion,1.0,comafi
+PSX,PSX,Phillips 66,accion,6.0,comafi
+PYPL,PYPL,Paypal Holdings Inc,accion,8.0,comafi
+QCOM,QCOM,Qualcomm Inc,accion,11.0,comafi
+RACE,RACE,Ferrari Nv,accion,83.0,comafi
+RBLX,RBLX,Roblox,accion,2.0,data912
+RIO,RIO,Rio Tinto Plc-Spon Adr,accion,8.0,comafi
+RIOT,RIOT,Riot Platforms Inc.,accion,3.0,comafi
+ROKU,ROKU,Roku Inc.,accion,13.0,comafi
+ROST,ROST,Ross Stores Inc,accion,4.0,comafi
+RTX,RTX,Rtx Corporation,accion,5.0,comafi
+SAN,SAN,Banco Santander Sa-Spon Adr,accion,0.25,comafi
+SAP,SAP,Sap Se-Sponsored Adr,accion,6.0,comafi
+SATL,SATL,,accion,1.0,data912
+SBS,SBS,Cia Saneamento Basico De-Adr,accion,0.5,comafi
+SBUX,SBUX,Starbucks Corp,accion,12.0,comafi
+SCCO,SCCO,Southern Copper Corp,accion,2.0,comafi
+SCHW,SCHW,Charles Schwab Corp.,accion,13.0,comafi
+SDA,SDA,Suncar Technology Group Inc,accion,2.0,comafi
+SE,SE,Sea Ltd.,accion,32.0,comafi
+SHEL,SHEL,Shell Plc,accion,2.0,comafi
+SHOP,SHOP,Shopify Inc - Class A,accion,107.0,comafi
+SHPWQ,SHPWQ,Shapeways Holdings Inc,accion,0.5,comafi
+SID,SID,Cia Siderurgica Nacl-Sp Adr,accion,0.125,comafi
+SIEGY,SIEGY,Siemens Ag-Spons Adr,accion,3.0,comafi
+SLB,SLB,Schlumberger Ltd,accion,3.0,comafi
+SNA,SNA,Snap-On Inc,accion,6.0,comafi
+SNAP,SNAP,Snap Inc - A,accion,1.0,comafi
+SNOW,SNOW,Snowflake Inc-Class A,accion,30.0,comafi
+SONY,SONY,Sony Corp-Sponsored Adr,accion,8.0,comafi
+SPCE,SPCE,Virgin Galactic Holdings Inc.,accion,0.5,comafi
+SPGI,SPGI,S&P Global Inc,accion,45.0,comafi
+SPOT,SPOT,Spotify Technology Sa,accion,28.0,comafi
+STLA,STLA,Stellantis Nv,accion,5.0,comafi
+STNE,STNE,Stoneco Ltd,accion,3.0,comafi
+SUZ,SUZ,Suzano Sa - Spon Adr,accion,1.0,comafi
+SWKS,SWKS,Skyworks Solutions Inc.,accion,21.0,comafi
+SYY,SYY,Sysco Corp,accion,8.0,comafi
+T,T,At&T Inc,accion,3.0,comafi
+TCOM,TCOM,Trip.Com Group Ltd-Adr,accion,2.0,comafi
+TEF,TEFO,Telefonica Sa-Spon Adr,accion,8.0,comafi
+TGT,TGT,Target Corp,accion,24.0,comafi
+TIIAY,TIIAY,Telecom Italia Spa-Spon Adr,accion,1.0,comafi
+TIMB,TSU,Tim Sa-Adr,accion,1.0,comafi
+TJX,TJX,Tjx Companies Inc./The,accion,22.0,comafi
+TM,TM,Toyota Motor Corp -Spon Adr,accion,15.0,comafi
+TMO,TMO,Thermo Fisher Scientific Inc,accion,22.0,comafi
+TMUS,TMUS,T-Mobile Us Inc.,accion,33.0,comafi
+TRIP,TRIP,Tripadvisor Inc,accion,2.0,comafi
+TRV,TRV,Travelers Cos Inc/The,accion,6.0,comafi
+TS,TEN,Tenaris Sa-Adr,accion,1.0,comafi
+TSLA,TSLA,Tesla Inc,accion,15.0,comafi
+TSM,TSM,Taiwan Semiconductor-Sp Adr,accion,9.0,comafi
+TTE,TTE,Totalenergies Se - Adr,accion,3.0,comafi
+TV,TV,Grupo Televisa Sa-Spon Adr,accion,3.0,comafi
+TWLO,TWLO,Twilio Inc,accion,36.0,comafi
+TX,TXR,Ternium Sa-Sponsored Adr,accion,4.0,comafi
+TXN,TXN,Texas Instruments Inc,accion,5.0,comafi
+U,,Unity Software,accion,,lista anterior
+UAL,UAL,,accion,5.0,data912
+UBER,UBER,Uber,accion,2.0,data912
+UGP,UGP,Ultrapar Particpac-Spon Adr,accion,1.0,comafi
+UL,UL,Unilever N V -Ny Shares,accion,3.0,comafi
+UNH,UNH,Unitedhealth Group Inc,accion,33.0,comafi
+UNP,UNP,Union Pacific Corp,accion,20.0,comafi
+UPS,,UPS,accion,,lista anterior
+UPST,UPST,,accion,5.0,data912
+URBN,URBN,Urban Outfitters Inc,accion,2.0,comafi
+USB,USB,Us Bancorp,accion,5.0,comafi
+V,V,Visa Inc-Class A Shares,accion,18.0,comafi
+VALE,VALE,Vale Sa-Sp Adr,accion,2.0,comafi
+VIST,VIST,Vista Energy S.A.B. De C.V,accion,3.0,comafi
+VIV,VIV,Telefonica Brasil-Adr,accion,1.0,comafi
+VOD,VOD,Vodafone Group Plc-Sp Adr,accion,1.0,comafi
+VRSN,VRSN,Verisign Inc,accion,6.0,comafi
+VZ,VZ,Verizon Communications Inc,accion,4.0,comafi
+WB,WBO,Weibo Corp-Spon Adr,accion,6.0,comafi
+WBA,WBA,Walgreens Boots Alliance Inc,accion,3.0,comafi
+WFC,WFC,Wells Fargo & Co,accion,5.0,comafi
+WMT,WMT,Walmart Inc,accion,18.0,comafi
+X,X,United States Steel Corp,accion,3.0,comafi
+XOM,XOM,Exxon Mobil Corp,accion,10.0,comafi
+XP,XP,Xp Inc,accion,4.0,comafi
+XRX,XRX,Xerox Holdings Corp,accion,1.0,comafi
+XYZ,XYZ,Block Inc,accion,20.0,comafi
+YELP,YELP,Yelp Inc,accion,2.0,comafi
+YUM,,Yum! Brands,accion,,lista anterior
+YY,YY,Joyy Inc,accion,5.0,comafi
+YZCAY,YZCA,Yankuang Energy Group Co. Ltd.,accion,2.0,comafi
+ZM,ZM,"Zoom Communications, Inc",accion,47.0,comafi
+ARKK,,ARK Innovation ETF,etf,,lista anterior
+DIA,,SPDR Dow Jones ETF,etf,,lista anterior
+EEM,,iShares MSCI Emerging Markets,etf,,lista anterior
+EWZ,,iShares MSCI Brazil,etf,,lista anterior
+FXI,FXI,Ishares China Large-Cap Etf,etf,5.0,comafi
+GLD,,SPDR Gold Shares,etf,,lista anterior
+IBB,IBB,Ishares Nasdaq Biotechnology Etf,etf,27.0,comafi
+IBIT,IBIT,Ishares Bitcoin Trust,etf,10.0,comafi
+IEUR,IEUR,Ishares Core Msci Europe Etf,etf,11.0,comafi
+IVE,IVE,Ishares S&P 500 Value Etf,etf,40.0,comafi
+IVW,IVW,Ishares S&P 500 Growth Etf,etf,20.0,comafi
+IWM,,iShares Russell 2000,etf,,lista anterior
+QQQ,,Invesco QQQ,etf,,lista anterior
+SPY,,SPDR S&P 500 ETF,etf,,lista anterior
+VEA,VEA,Vanguard Ftse Developed Markets Etf,etf,10.0,comafi
+XLB,XLB,Materials Select Sector Spdr Fund/The,etf,18.0,comafi
+XLC,XLC,Communication Services Select Sector Spdr Fund/The,etf,19.0,comafi
+XLE,,Energy Select Sector SPDR,etf,,lista anterior
+XLF,,Financial Select Sector SPDR,etf,,lista anterior
+XLI,XLI,Industrial Select Sector Spdr Fund/The,etf,28.0,comafi
+XLK,XLK,Technology Select Sector Spdr Fund/The,etf,46.0,comafi
+XLP,XLP,Consumer Staples Select Sector Spdr Fund/The,etf,16.0,comafi
+XLRE,XLRE,Real Estate Select Sector Spdr Fund/The,etf,9.0,comafi
+XLV,XLV,Health Care Select Sector Spdr Fund/The,etf,29.0,comafi
+XLY,XLY,Consumer Discretionary Select Sector Spdr Fund/The,etf,43.0,comafi

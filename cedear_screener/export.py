@@ -11,15 +11,16 @@ import pandas as pd
 from .metrics import METRICS
 from .screener import MODES
 
-INFO_COLS = ["ranking", "ticker", "nombre", "sector", "industria", "pais", "puntaje", "cumplidos",
-             "cumple_todo", "fallas", "precio_usd", "market_cap_musd"]
+INFO_COLS = ["ranking", "ticker", "simbolo_byma", "nombre", "sector", "industria", "pais", "puntaje",
+             "cumplidos", "cumple_todo", "fallas", "precio_usd", "market_cap_musd", "precio_ars", "ratio",
+             "volumen_ars_mm", "premio_ccl"]
 
 
 def results_view(results: pd.DataFrame, cfg: dict[str, Any], show_all_metrics: bool = False) -> pd.DataFrame:
     """Tabla para mostrar: columnas descriptivas + indicadores (activos o todos) con nombres legibles."""
     active = [k for k, f in cfg["filters"].items() if f["enabled"]]
     keys = list(METRICS) if show_all_metrics else active
-    cols = [c for c in INFO_COLS if c in results.columns] + keys
+    cols = [c for c in INFO_COLS if c in results.columns and c not in keys] + keys
     view = results[cols].copy()
     for k in keys:
         view[k] = view[k].astype(float).round(2)

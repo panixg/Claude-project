@@ -20,6 +20,7 @@ settings:
   excluded_sectors: []            # ej. ["Financial Services", "Real Estate"]
   excluded_countries: []          # ej. ["China"]
   min_market_cap_musd: 0          # capitalización mínima en millones de USD
+  min_volume_ars_mm: 0            # monto operado mínimo en BYMA (millones de pesos, última rueda)
   cache_hours: 24                 # cada cuánto se vuelven a descargar los datos
   # Filtros que no aplican a ciertos sectores (los bancos no tienen margen bruto ni current ratio)
   sector_exemptions:
@@ -50,3 +51,6 @@ filters:
   share_dilution:     {enabled: false, mode: absolute, operator: "<",  value: 2,   sector_factor: 1.0, percentile: 50, weight: 1}
   eps_positive_years: {enabled: false, mode: absolute, operator: ">=", value: 4,   sector_factor: 1.0, percentile: 50, weight: 1}
   price_vs_sma200:    {enabled: false, mode: absolute, operator: ">",  value: 0,   sector_factor: 1.0, percentile: 50, weight: 1}
+  # --- Mercado argentino (data912) ---
+  volumen_ars_mm:     {enabled: false, mode: absolute, operator: ">",  value: 50,  sector_factor: 1.0, percentile: 50, weight: 1}
+  premio_ccl:         {enabled: false, mode: absolute, operator: "<",  value: 3,   sector_factor: 1.0, percentile: 50, weight: 1}

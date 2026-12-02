@@ -3,6 +3,7 @@
     python cli.py                                  # config por defecto, exporta resultados.xlsx
     python cli.py --config configs/sector_relative.yaml --top 30
     python cli.py --tickers AAPL MSFT KO --refresh
+    python cli.py --actualizar-lista               # regenera data/cedears.csv desde Comafi y data912
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ import pandas as pd
 
 from cedear_screener.data import get_data, load_universe
 from cedear_screener.export import to_excel
+from cedear_screener.local_market import build_local_table, build_universe, save_universe
 from cedear_screener.screener import build_table, evaluate, load_config
 
 
@@ -26,7 +28,15 @@ def main() -> int:
     p.add_argument("--tickers", nargs="*", help="analizar solo estos tickers")
     p.add_argument("--refresh", action="store_true", help="ignorar la caché y descargar todo de nuevo")
     p.add_argument("--solo-cumplen", action="store_true", help="mostrar solo las que cumplen todos los filtros")
+    p.add_argument("--actualizar-lista", action="store_true",
+                   help="regenerar data/cedears.csv desde Comafi y data912 y salir")
     args = p.parse_args()
+
+    if args.actualizar_lista:
+        new = build_universe(load_universe())
+        save_universe(new)
+        print(f"Lista actualizada: {len(new)} CEDEARs ({new['fuente'].value_counts().to_dict()})")
+        return 0
 
     cfg = load_config(args.config)
     universe = load_universe()
@@ -43,7 +53,14 @@ def main() -> int:
     raw = get_data(universe["ticker"].tolist(), max_age_hours=cfg["settings"]["cache_hours"],
                    force_refresh=args.refresh, progress=progress)
     print(file=sys.stderr)
-    table = build_table(universe, raw)
+    usd = pd.Series({tk: (r.get("info") or {}).get("currentPrice") for tk, r in raw.items()}, dtype=float)
+    local, summary = build_local_table(universe, usd)
+    if summary["ok_precios"]:
+        print(f"CCL de referencia (mediana de los CEDEARs más operados): ${summary['ccl_referencia']:,.2f}",
+              file=sys.stderr)
+    else:
+        print("No se pudieron descargar los precios de BYMA (data912): sin datos locales.", file=sys.stderr)
+    table = build_table(universe, raw, local)
     errors = table[table["error"].fillna("") != ""]
     if not errors.empty:
         print(f"Sin datos para {len(errors)} tickers: {', '.join(errors['ticker'])}", file=sys.stderr)
@@ -52,9 +69,9 @@ def main() -> int:
     if args.solo_cumplen:
         results = results[results["cumple_todo"]]
 
-    cols = ["ranking", "ticker", "nombre", "sector", "puntaje", "cumplidos", "fallas"]
+    cols = ["ranking", "ticker", "nombre", "sector", "puntaje", "cumplidos", "premio_ccl", "fallas"]
     with pd.option_context("display.max_colwidth", 45, "display.width", 200):
-        print(results[cols].head(args.top).to_string(index=False))
+        print(results[cols].head(args.top).round(1).to_string(index=False))
     n_all = int(results["cumple_todo"].sum())
     print(f"\n{len(results)} empresas analizadas, {n_all} cumplen todos los filtros activos.")
 
